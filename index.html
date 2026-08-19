@@ -1,0 +1,509 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PhoneBoost</title>
+
+<style>
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    background: #0b0f17;
+    color: white;
+}
+
+.app {
+    max-width: 500px;
+    margin: auto;
+    min-height: 100vh;
+    padding: 20px;
+}
+
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 25px;
+}
+
+.logo {
+    font-size: 25px;
+    font-weight: bold;
+}
+
+.logo span {
+    color: #00e5ff;
+}
+
+.status {
+    background: #151c29;
+    padding: 8px 12px;
+    border-radius: 20px;
+    font-size: 12px;
+    color: #5cff8d;
+}
+
+.card {
+    background: #151c29;
+    border-radius: 18px;
+    padding: 20px;
+    margin-bottom: 15px;
+    border: 1px solid #202a3b;
+}
+
+.performance {
+    text-align: center;
+}
+
+.performance h1 {
+    font-size: 50px;
+    color: #00e5ff;
+}
+
+.performance p {
+    color: #9ca8ba;
+}
+
+.boost {
+    width: 100%;
+    margin-top: 18px;
+    padding: 15px;
+    border: none;
+    border-radius: 12px;
+    background: #00e5ff;
+    color: #001014;
+    font-size: 17px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.boost:active {
+    transform: scale(.97);
+}
+
+.grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+}
+
+.stat {
+    background: #111824;
+    padding: 15px;
+    border-radius: 14px;
+}
+
+.stat b {
+    display: block;
+    font-size: 22px;
+    margin-top: 7px;
+}
+
+.stat small {
+    color: #8d99aa;
+}
+
+h2 {
+    font-size: 19px;
+    margin-bottom: 15px;
+}
+
+.search {
+    width: 100%;
+    padding: 14px;
+    border: none;
+    outline: none;
+    border-radius: 12px;
+    background: #111824;
+    color: white;
+    margin-bottom: 15px;
+}
+
+.app-item {
+    display: flex;
+    align-items: center;
+    padding: 13px;
+    background: #111824;
+    border-radius: 13px;
+    margin-bottom: 9px;
+}
+
+.icon {
+    width: 45px;
+    height: 45px;
+    border-radius: 12px;
+    background: #26344a;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 23px;
+    margin-right: 12px;
+}
+
+.app-info {
+    flex: 1;
+}
+
+.app-info b {
+    display: block;
+}
+
+.app-info small {
+    color: #8490a2;
+}
+
+.open {
+    background: #202c3f;
+    color: #00e5ff;
+    border: none;
+    padding: 8px 11px;
+    border-radius: 8px;
+}
+
+.progress {
+    height: 9px;
+    background: #252f40;
+    border-radius: 10px;
+    overflow: hidden;
+    margin-top: 10px;
+}
+
+.progress div {
+    height: 100%;
+    width: 67%;
+    background: #00e5ff;
+}
+
+.tool {
+    display: flex;
+    align-items: center;
+    padding: 15px;
+    background: #111824;
+    border-radius: 13px;
+    margin-bottom: 10px;
+}
+
+.tool-icon {
+    font-size: 25px;
+    margin-right: 15px;
+}
+
+.tool-text {
+    flex: 1;
+}
+
+.tool-text small {
+    color: #8793a5;
+}
+
+.tool button {
+    background: #202c3f;
+    color: white;
+    border: none;
+    padding: 9px 12px;
+    border-radius: 8px;
+}
+
+#message {
+    text-align: center;
+    color: #5cff8d;
+    margin-top: 12px;
+    min-height: 18px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="app">
+
+<header>
+    <div class="logo">Phone<span>Boost</span></div>
+    <div class="status">● ONLINE</div>
+</header>
+
+<div class="card performance">
+
+    <p>Desempenho do celular</p>
+
+    <h1 id="score">87</h1>
+
+    <p>Seu dispositivo está funcionando normalmente</p>
+
+    <button class="boost" onclick="boost()">⚡ OTIMIZAR AGORA</button>
+
+    <div id="message"></div>
+
+</div>
+
+<div class="card">
+
+<h2>📊 Status do aparelho</h2>
+
+<div class="grid">
+
+<div class="stat">
+    🔋
+    <small>Bateria</small>
+    <b id="battery">--%</b>
+</div>
+
+<div class="stat">
+    💾
+    <small>Armazenamento</small>
+    <b>67%</b>
+</div>
+
+<div class="stat">
+    📶
+    <small>Internet</small>
+    <b>Wi-Fi</b>
+</div>
+
+<div class="stat">
+    🚀
+    <small>Desempenho</small>
+    <b>Bom</b>
+</div>
+
+</div>
+
+</div>
+
+<div class="card">
+
+<h2>🎮 Jogos e aplicativos</h2>
+
+<input
+    class="search"
+    id="search"
+    type="text"
+    placeholder="🔎 Procurar aplicativo..."
+    oninput="searchApps()"
+>
+
+<div id="apps">
+
+<div class="app-item">
+    <div class="icon">🎮</div>
+    <div class="app-info">
+        <b>Free Fire</b>
+        <small>Jogo • 850 MB</small>
+    </div>
+    <button class="open">Abrir</button>
+</div>
+
+<div class="app-item">
+    <div class="icon">🎮</div>
+    <div class="app-info">
+        <b>Roblox</b>
+        <small>Jogo • 1.2 GB</small>
+    </div>
+    <button class="open">Abrir</button>
+</div>
+
+<div class="app-item">
+    <div class="icon">🎵</div>
+    <div class="app-info">
+        <b>Spotify</b>
+        <small>Música • 320 MB</small>
+    </div>
+    <button class="open">Abrir</button>
+</div>
+
+<div class="app-item">
+    <div class="icon">▶️</div>
+    <div class="app-info">
+        <b>YouTube</b>
+        <small>Vídeo • 410 MB</small>
+    </div>
+    <button class="open">Abrir</button>
+</div>
+
+</div>
+
+</div>
+
+<div class="card">
+
+<h2>🛠️ Ferramentas</h2>
+
+<div class="tool">
+
+<div class="tool-icon">🧹</div>
+
+<div class="tool-text">
+<b>Limpeza</b>
+<br>
+<small>Encontrar arquivos desnecessários</small>
+</div>
+
+<button onclick="clean()">Limpar</button>
+
+</div>
+
+<div class="tool">
+
+<div class="tool-icon">🔋</div>
+
+<div class="tool-text">
+<b>Economia de bateria</b>
+<br>
+<small>Analisar consumo</small>
+</div>
+
+<button onclick="batterySaver()">Ativar</button>
+
+</div>
+
+<div class="tool">
+
+<div class="tool-icon">🚀</div>
+
+<div class="tool-text">
+<b>Modo desempenho</b>
+<br>
+<small>Preparar aparelho para jogos</small>
+</div>
+
+<button onclick="gameMode()">Ativar</button>
+
+</div>
+
+</div>
+
+<div class="card">
+
+<h2>💾 Armazenamento</h2>
+
+<p style="color:#9ca8ba">
+Espaço utilizado: 67 GB de 100 GB
+</p>
+
+<div class="progress">
+    <div></div>
+</div>
+
+</div>
+
+</div>
+
+<script>
+
+async function getBattery() {
+
+    if ("getBattery" in navigator) {
+
+        const battery = await navigator.getBattery();
+
+        function update() {
+            document.getElementById("battery").textContent =
+                Math.round(battery.level * 100) + "%";
+        }
+
+        update();
+
+        battery.addEventListener("levelchange", update);
+
+    } else {
+
+        document.getElementById("battery").textContent = "N/D";
+
+    }
+}
+
+getBattery();
+
+
+function boost() {
+
+    const score = document.getElementById("score");
+    const message = document.getElementById("message");
+
+    message.textContent = "⚡ Otimizando...";
+
+    let value = parseInt(score.textContent);
+
+    let interval = setInterval(() => {
+
+        if (value < 98) {
+
+            value++;
+
+            score.textContent = value;
+
+        } else {
+
+            clearInterval(interval);
+
+            message.textContent =
+                "✓ Otimização concluída!";
+
+        }
+
+    }, 30);
+
+}
+
+
+function clean() {
+
+    document.getElementById("message").textContent =
+        "🧹 Análise concluída: 1,8 GB poderiam ser liberados.";
+
+}
+
+
+function batterySaver() {
+
+    document.getElementById("message").textContent =
+        "🔋 Economia de bateria ativada.";
+
+}
+
+
+function gameMode() {
+
+    document.getElementById("message").textContent =
+        "🎮 Modo desempenho ativado.";
+
+}
+
+
+function searchApps() {
+
+    const search =
+        document.getElementById("search").value.toLowerCase();
+
+    const apps =
+        document.querySelectorAll(".app-item");
+
+    apps.forEach(app => {
+
+        const name =
+            app.querySelector("b").textContent.toLowerCase();
+
+        if (name.includes(search)) {
+
+            app.style.display = "flex";
+
+        } else {
+
+            app.style.display = "none";
+
+        }
+
+    });
+
+}
+
+</script>
+
+</body>
+</html>
